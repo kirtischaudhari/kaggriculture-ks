@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaggriculture — Master Analytics & Strategy Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🌾</div>
+        <div class="brand-text">
+          <span class="brand-title">Kaggriculture</span>
+          <span class="brand-badge">Competition Suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="live-sim" id="nav-live-sim">
+          <span class="nav-icon">🎮</span>
+          <span class="nav-label">Live Simulation</span>
+        </button>
+        <button class="nav-item" data-tab="overview" id="nav-overview">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Game Overview</span>
+        </button>
+        <button class="nav-item" data-tab="farm-grid" id="nav-farm">
+          <span class="nav-icon">🚜</span>
+          <span class="nav-label">10×10 Farm Grid</span>
+        </button>
+        <button class="nav-item" data-tab="market-curves" id="nav-market">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Market Dynamics</span>
+        </button>
+        <button class="nav-item" data-tab="roi-calculator" id="nav-roi">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Crop & Animal ROI</span>
+        </button>
+        <button class="nav-item" data-tab="town-demand" id="nav-town">
+          <span class="nav-icon">🏪</span>
+          <span class="nav-label">Town Shops & Demand</span>
+        </button>
+        <button class="nav-item" data-tab="strategy-engine" id="nav-strategy">
+          <span class="nav-icon">🧠</span>
+          <span class="nav-label">Strategy Playbook</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span class="status-label">Kaggle Sim 2026</span>
+          </div>
+          <div class="status-detail">720 Turns · 30 Days · 2P Sim</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title" id="current-tab-title">Live Simulation Player & Visualizer</h1>
+          <p class="page-subtitle" id="current-tab-subtitle">Pixel-art simulation visualizer: Player 1 vs Player 2 fields, Town Center shops & geese, and real-time market trading</p>
+        </div>
+        <div class="header-right">
+          <div class="metric-pill">
+            <span class="pill-label">Start Capital</span>
+            <span class="pill-value text-emerald">$3,000</span>
+          </div>
+          <div class="metric-pill">
+            <span class="pill-label">Board Size</span>
+            <span class="pill-value text-cyan">100 Tiles (4 Quads)</span>
+          </div>
+          <div class="metric-pill">
+            <span class="pill-label">Shed Limit</span>
+            <span class="pill-value text-amber">100 items</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="tab-content-container">
+
+        <!-- TAB 0: LIVE SIMULATION VIEWER (OFFICIAL KAGGLE PIXEL-ART RENDERER) -->
+        <section class="tab-panel active" id="tab-live-sim">
+          <div class="sim-wrapper-card glass-card">
+            <div class="sim-header-bar">
+              <div class="sim-title-group">
+                <h2 class="sim-headline">🎮 Interactive Match Replay & Live Visualizer</h2>
+                <p class="sim-description">Watch Farm Optimizer Agent (Player 1) vs Starter Baseline (Player 2) across 720 turns (30 days)</p>
+              </div>
+              <div class="sim-actions-group">
+                <a href="official_replay.html" target="_blank" class="btn btn-secondary">🗖 Open Fullscreen Player</a>
+              </div>
+            </div>
+            <div class="sim-frame-container">
+              <iframe id="live-sim-iframe" src="official_replay.html" class="sim-iframe" title="Kaggriculture Simulation Visualizer"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel" id="tab-overview">
+          <div class="metrics-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Game Duration</span>
+                <span class="stat-icon">⏱️</span>
+              </div>
+              <div class="stat-value">30 Days</div>
+              <div class="stat-sub">720 turns (24 turns / day)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Quadrants</span>
+                <span class="stat-icon">🗺️</span>
+              </div>
+              <div class="stat-value">4 Quads</div>
+              <div class="stat-sub">NW (Free), NE ($1k), SW ($2k), SE ($4k)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Commodities</span>
+                <span class="stat-icon">📦</span>
+              </div>
+              <div class="stat-value">9 Products</div>
+              <div class="stat-sub">5 Crops · 3 Animals · 1 Fertilizer</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Win Metric</span>
+                <span class="stat-icon">🏆</span>
+              </div>
+              <div class="stat-value text-emerald">Max Money</div>
+              <div class="stat-sub">Day 30 cash only (inventory = $0)</div>
+            </div>
+          </div>
+
+          <!-- Quick Architectural & Rules Map -->
+          <div class="card-grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <h2 class="card-title">Turn Execution Order (Tick Lifecycle)</h2>
+                <span class="badge badge-emerald">Deterministic Engine</span>
+              </div>
+              <div class="card-body">
+                <ol class="step-flow">
+                  <li>
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                      <strong>Action Validation & Atomic Seed Check</strong>
+                      <p>If total <code>PLANT</code> actions for a crop exceed available seeds in <code>private["seeds"]</code>, ALL plant actions are blocked.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                      <strong>Simultaneous Worker Actions</strong>
+                      <p>Main farmer and all hired hands execute movements, watering, planting, harvesting, feeding, caring, and shed operations.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                      <strong>Concurrent Market Order Processing</strong>
+                      <p>Unit-by-unit matching from shared pre-commit inventory pool. Up to 10 market orders per agent per turn.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                      <strong>Town Demand & Decay</strong>
+                      <p>Unlocked shops (every 4 turns) and Town Center (every 24 turns) drain products from market. Past-lifespan crops decay.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                      <strong>End-of-Day Refresh (Hour 23)</strong>
+                      <p>Water checks, animal escape checks, weed spawn (0.5%), inventories dumped to shed (cap 100), hands removed, farmer reset to (4,4).</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h2 class="card-title">Quadrants & Hub Geography</h2>
+                <span class="badge badge-cyan">10×10 Grid</span>
+              </div>
+              <div class="card-body">
+                <div class="quadrant-blueprint">
+                  <div class="quad-box quad-nw">
+                    <span class="quad-tag">NW Quad (0,0 to 4,4)</span>
+                    <div class="quad-status">UNLOCKED (Start)</div>
+                    <div class="quad-desc">25 Tiles · Starting quadrant with Farmer spawn</div>
+                  </div>
+                  <div class="quad-box quad-ne">
+                    <span class="quad-tag">NE Quad (5,0 to 9,4)</span>
+                    <div class="quad-status">Unlock Cost: $1,000</div>
+                    <div class="quad-desc">25 Tiles · 1st Expansion Target</div>
+                  </div>
+                  <div class="quad-box quad-sw">
+                    <span class="quad-tag">SW Quad (0,5 to 4,9)</span>
+                    <div class="quad-status">Unlock Cost: $2,000</div>
+                    <div class="quad-desc">25 Tiles · 2nd Expansion Target</div>
+                  </div>
+                  <div class="quad-box quad-se">
+                    <span class="quad-tag">SE Quad (5,5 to 9,9)</span>
+                    <div class="quad-status">Unlock Cost: $4,000</div>
+                    <div class="quad-desc">25 Tiles · Final Expansion Target</div>
+                  </div>
+                  <div class="shed-hub-overlay">
+                    <div class="hub-label">SHED HUB</div>
+                    <div class="hub-coords">(4,4) · (5,4) · (4,5) · (5,5)</div>
+                  </div>
+                </div>
+                <div class="info-callout mt-4">
+                  <strong>💡 Pro Insight:</strong> The Shed is at the exact center intersection. Tiles <code>(4,4)</code>, <code>(5,4)</code>, <code>(4,5)</code>, and <code>(5,5)</code> have zero-distance access to pickup/drop shed items, making them the most valuable logistics nexus on the farm.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: INTERACTIVE 10x10 FARM GRID -->
+        <section class="tab-panel" id="tab-farm-grid">
+          <div class="grid-controls-bar">
+            <div class="control-group">
+              <label>Simulate Tile State:</label>
+              <select id="grid-brush-select" class="custom-select">
+                <option value="WHEAT">🌾 Plant Wheat (Day 2)</option>
+                <option value="CARROT">🥕 Plant Carrot (Day 2)</option>
+                <option value="TOMATO">🍅 Plant Tomato (Ongoing)</option>
+                <option value="STRAWBERRY">🍓 Plant Strawberry</option>
+                <option value="MELON">🍈 Plant Melon</option>
+                <option value="GOOSE">🪿 Goose Coop</option>
+                <option value="COW">🐄 Cow Pasture</option>
+                <option value="SHEEP">🐑 Sheep Pasture</option>
+                <option value="WEED">🌿 Weed</option>
+                <option value="EMPTY">⬜ Empty Tile</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Quadrant Access:</label>
+              <div class="toggle-buttons">
+                <button class="toggle-btn active" id="btn-unlock-nw">NW (Free)</button>
+                <button class="toggle-btn" id="btn-unlock-ne">NE ($1k)</button>
+                <button class="toggle-btn" id="btn-unlock-sw">SW ($2k)</button>
+                <button class="toggle-btn" id="btn-unlock-se">SE ($4k)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <button class="btn btn-secondary" id="btn-reset-grid">🔄 Reset Grid</button>
+              <button class="btn btn-primary" id="btn-auto-fill">✨ Auto-Optimize Layout</button>
+            </div>
+          </div>
+
+          <div class="farm-simulator-layout">
+            <!-- The 10x10 Visualizer -->
+            <div class="farm-board-wrapper">
+              <div class="farm-grid-container" id="farm-grid-board">
+                <!-- 100 tiles dynamically generated by JS -->
+              </div>
+              <div class="grid-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-farmer"></span> Farmer (4,4)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-shed"></span> Shed Access Zone</span>
+                <span class="legend-item"><span class="legend-swatch swatch-crop"></span> Growing Crop</span>
+                <span class="legend-item"><span class="legend-swatch swatch-animal"></span> Animal Structure</span>
+                <span class="legend-item"><span class="legend-swatch swatch-locked"></span> Locked Tile</span>
+              </div>
+            </div>
+
+            <!-- Tile Inspector & Action Panel -->
+            <div class="tile-inspector-card glass-card">
+              <div class="card-header">
+                <h3 class="card-title">Tile Inspector</h3>
+                <span class="badge badge-emerald" id="inspected-coords">Coord: (4, 4)</span>
+              </div>
+              <div class="inspector-body" id="inspector-details">
+                <div class="inspector-field">
+                  <span class="field-name">Quadrant:</span>
+                  <span class="field-val text-cyan" id="insp-quad">North-West (NW)</span>
+                </div>
+                <div class="inspector-field">
+                  <span class="field-name">Tile Type:</span>
+                  <span class="field-val" id="insp-type">Empty / Shed Spawner</span>
+                </div>
+                <div class="inspector-field">
+                  <span class="field-name">Shed Access:</span>
+                  <span class="field-val text-emerald" id="insp-shed">Adjacent (Direct Access)</span>
+                </div>
+                <div class="inspector-field">
+                  <span class="field-name">Water Status:</span>
+                  <span class="field-val" id="insp-water">N/A</span>
+                </div>
+                <div class="inspector-field">
+                  <span class="field-name">Yield Units / State:</span>
+                  <span class="field-val" id="insp-yield">0 units</span>
+                </div>
+
+                <div class="tile-actions-wrapper mt-4">
+                  <h4 class="subheading">Available Worker Actions</h4>
+                  <div class="action-chips" id="insp-actions">
+                    <span class="chip chip-action">WATER</span>
+                    <span class="chip chip-action">PLANT</span>
+                    <span class="chip chip-action">HARVEST</span>
+                    <span class="chip chip-action">PICKUP</span>
+                    <span class="chip chip-action">DROP</span>
+                  </div>
+                </div>
+
+                <div class="tile-stats-summary mt-4">
+                  <h4 class="subheading">Path Distance from Shed</h4>
+                  <div class="distance-metric" id="insp-dist">0 steps (Origin)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MARKET DYNAMICS & CURVES -->
+        <section class="tab-panel" id="tab-market-curves">
+          <div class="market-hero-card glass-card">
+            <div class="market-controls-row">
+              <div class="control-col">
+                <label>Select Commodity:</label>
+                <div class="commodity-selector" id="commodity-tabs">
+                  <button class="comm-tab active" data-comm="WHEAT">🌾 Wheat</button>
+                  <button class="comm-tab" data-comm="CARROT">🥕 Carrot</button>
+                  <button class="comm-tab" data-comm="TOMATO">🍅 Tomato</button>
+                  <button class="comm-tab" data-comm="STRAWBERRY">🍓 Strawberry</button>
+                  <button class="comm-tab" data-comm="MELON">🍈 Melon</button>
+                  <button class="comm-tab" data-comm="EGG">🥚 Egg</button>
+                  <button class="comm-tab" data-comm="MILK">🥛 Milk</button>
+                  <button class="comm-tab" data-comm="WOOL">🧶 Wool</button>
+                  <button class="comm-tab" data-comm="FERTILIZER">🧪 Fertilizer</button>
+                </div>
+              </div>
+              <div class="control-col">
+                <label>Simulate Market Inventory: <span class="text-cyan" id="market-inv-display">10,000 units (Baseline I₀)</span></label>
+                <input type="range" id="market-inv-slider" min="8000" max="12000" step="25" value="10000" class="custom-range">
+                <div class="range-marks">
+                  <span>8,000 (Extreme Scarcity)</span>
+                  <span>10,000 (I₀ Baseline)</span>
+                  <span>12,000 (Severe Glut)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Canvas Curve Plot -->
+            <div class="canvas-plot-container">
+              <div class="canvas-header">
+                <div class="plot-title-group">
+                  <h3 class="plot-title" id="plot-title">Wheat Price Sensitivity Function</h3>
+                  <div class="plot-formula" id="plot-formula">price(inv) = 25 + sign · amp · f(|inv − 10,000|)</div>
+                </div>
+                <div class="live-price-badge">
+                  <span class="badge-sub">Simulated Unit Price</span>
+                  <span class="badge-price" id="sim-price-val">$25.00</span>
+                </div>
+              </div>
+              <div class="canvas-wrapper">
+                <canvas id="market-chart" width="900" height="320"></canvas>
+              </div>
+            </div>
+
+            <!-- Market Parameters Table -->
+            <div class="market-table-wrapper mt-4">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Base Price</th>
+                    <th>Sensitivity T</th>
+                    <th>Scarcity Curve (inv &lt; I₀)</th>
+                    <th>Glut Curve (inv &gt; I₀)</th>
+                    <th>Price at (I₀ − T)</th>
+                    <th>Price at (I₀ + T)</th>
+                    <th>Price Floor</th>
+                  </tr>
+                </thead>
+                <tbody id="market-table-body">
+                  <!-- Generated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: CROP & ANIMAL ROI CALCULATOR -->
+        <section class="tab-panel" id="tab-roi-calculator">
+          <div class="roi-simulator-grid">
+            <div class="roi-controls-card glass-card">
+              <div class="card-header">
+                <h3 class="card-title">ROI & Profit Engine</h3>
+                <span class="badge badge-amber">Yield Optimizer</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Simulation Days Horizon:</label>
+                  <input type="range" id="roi-days-slider" min="5" max="30" value="30" class="custom-range">
+                  <div class="range-val"><span id="roi-days-val">30</span> Days (Full Game)</div>
+                </div>
+                <div class="form-group">
+                  <label>Tiles Allocated:</label>
+                  <input type="range" id="roi-tiles-slider" min="1" max="25" value="10" class="custom-range">
+                  <div class="range-val"><span id="roi-tiles-val">10</span> Tiles</div>
+                </div>
+                <div class="form-group">
+                  <label>Fertilizer Utilization:</label>
+                  <select id="roi-fert-select" class="custom-select">
+                    <option value="none">No Fertilizer (Base Yields)</option>
+                    <option value="always" selected>Optimal Fertilizer (Max Bonus)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Animal Care Routine:</label>
+                  <select id="roi-care-select" class="custom-select">
+                    <option value="feed_only">Feed Wheat Only (1/day)</option>
+                    <option value="feed_care" selected>Feed Wheat + Daily Care (+Yield Bonus)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparison Cards & ROI Ranking -->
+            <div class="roi-results-card glass-card">
+              <div class="card-header">
+                <h3 class="card-title">Profit & Efficiency Ranking</h3>
+                <span class="badge badge-emerald">Ranked by Total Net Cash</span>
+              </div>
+              <div class="card-body">
+                <div class="roi-cards-list" id="roi-cards-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: TOWN SHOPS & DEMAND RADAR -->
+        <section class="tab-panel" id="tab-town-demand">
+          <div class="card-grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">Town Demand Engine Mechanics</h3>
+                <span class="badge badge-cyan">Automatic Market Sink</span>
+              </div>
+              <div class="card-body">
+                <p class="text-muted">
+                  Town shops unlock every <strong>3 in-game days</strong> (drawn with replacement, up to 8 max active instances). Every <strong>4 turns</strong>, each active shop instance consumes its required recipe ingredients from the market inventory.
+                </p>
+                <div class="town-mechanic-box mt-3">
+                  <div class="mech-item">
+                    <div class="mech-icon">🏛️</div>
+                    <div class="mech-info">
+                      <strong>Town Center</strong>
+                      <p>Consumes 1 unit of ALL 8 products (except Fertilizer) every 24 turns (once per day).</p>
+                    </div>
+                  </div>
+                  <div class="mech-item">
+                    <div class="mech-icon">📈</div>
+                    <div class="mech-info">
+                      <strong>Price Elevation Effect</strong>
+                      <p>As shops drain items from the 10,000 pool, market prices rise significantly toward scarcity spikes.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">8 Town Shop Recipes & Frequency</h3>
+                <span class="badge badge-amber">Demand Blueprint</span>
+              </div>
+              <div class="card-body">
+                <div class="shop-grid" id="town-shops-container">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: STRATEGY PLAYBOOK -->
+        <section class="tab-panel" id="tab-strategy-engine">
+          <div class="strategy-grid">
+            <div class="strategy-phase-card glass-card">
+              <div class="phase-badge phase-early">PHASE 1 · DAYS 0–5</div>
+              <h3 class="phase-title">Early Game Snowball (NW Focus)</h3>
+              <ul class="phase-points">
+                <li><strong>Carrot Sprints:</strong> Plant 15–20 carrots on Day 0. Water immediately on planting day to prevent weed conversion.</li>
+                <li><strong>Wheat for Feed & Seed:</strong> Plant 5 wheat for Day 4 harvest. Wheat provides self-sustaining animal feed ($0 cost vs buying at $25+).</li>
+                <li><strong>Zero Hand Waste:</strong> Limit hired hands on Day 0–2 to 1 hand ($0 / $1 cost) since 24 farmer actions suffice for 20 tiles.</li>
+                <li><strong>First Expansion Goal:</strong> Reach $1,000 cash by Day 3–4 and immediately unlock <strong>NE Quadrant</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="strategy-phase-card glass-card">
+              <div class="phase-badge phase-mid">PHASE 2 · DAYS 6–18</div>
+              <h3 class="phase-title">Mid Game Industrialization</h3>
+              <ul class="phase-points">
+                <li><strong>Fibonacci Hand Scaling:</strong> Hire 3–4 hands daily ($1, $1, $2, $3 = $7 total). Dispatch workers in quadrants: 1 dedicated harvester, 2 waterers.</li>
+                <li><strong>Livestock Care Combo:</strong> Place 2 Gooses in Coops and 1 Cow in Pasture. Daily <code>FEED</code> + <code>CARE</code> multiplies egg ($50) and milk ($160) yields.</li>
+                <li><strong>Town Shop Arbitrage:</strong> Check <code>obs["town"]["unlocked_shops"]</code>. If Bakery + Pizza Shop unlock, flood tomatoes and wheat into the high-priced market.</li>
+                <li><strong>Unlock SW ($2k) & SE ($4k):</strong> Scale up to all 100 tiles once liquid capital comfortably exceeds expansion costs.</li>
+              </ul>
+            </div>
+
+            <div class="strategy-phase-card glass-card">
+              <div class="phase-badge phase-late">PHASE 3 · DAYS 19–30</div>
+              <h3 class="phase-title">Late Game Liquidation & Victory</h3>
+              <ul class="phase-points">
+                <li><strong>Stop Long-Cycle Planting:</strong> Do not plant melons or strawberries after Day 20 unless they can harvest before Day 29.</li>
+                <li><strong>Avoid Market Flooding:</strong> Large single-turn sales crash high-tier goods to $1 floor. Stagger market orders across turns to let Town Shops recover inventory.</li>
+                <li><strong>Total Liquidation (Day 29–30):</strong> Every single item left in shed or inventory on Step 720 has $0 value. Execute <code>SELL</code> for all crops, eggs, milk, wool, and fertilizer.</li>
+                <li><strong>Stop Hiring on Day 29:</strong> Avoid wasting money on new structures or seeds in the final 48 turns.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
