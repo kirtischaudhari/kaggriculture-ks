@@ -1,5 +1,5 @@
 """
-src/strategy.py — Production Farm Optimizer Engine (Adaptive Real-Time Arbitrage).
+src/strategy.py — Production Farm Optimizer Engine (Ongoing Multi-Crop Arbitrage).
 """
 
 from typing import Dict, List, Any, Tuple
@@ -30,24 +30,24 @@ class StrategyEngine:
         market = obs.get("market", {})
         prices = market.get("prices", {})
 
-        # 1. ADAPTIVE SHED LIQUIDATION (Peak Price Arbitrage)
+        # 1. SMART ADAPTIVE SHED LIQUIDATION (Capitalize on $300+ Market Prices!)
         for item, qty in list(shed.items()):
             if qty > 0 and item not in ["FERTILIZER", "GOOSE", "COW", "SHEEP"]:
-                p = prices.get(item, 0)
+                p = prices.get(item, 50)
                 if day >= 28:
                     sell_amt = int(qty)
-                elif item == "MELON" and p >= 220:
-                    sell_amt = min(int(qty), 25)
-                elif item == "CARROT":
+                elif item in ["TOMATO", "STRAWBERRY"]:
+                    sell_amt = min(int(qty), 20)
+                elif item == "MELON":
+                    sell_amt = min(int(qty), 20)
+                else: # CARROT / WHEAT
                     sell_amt = min(int(qty), 35)
-                else:
-                    sell_amt = min(int(qty), 25)
 
                 if sell_amt > 0:
                     market_actions.append(["SELL", item, sell_amt])
 
-        # 2. STRATEGIC QUADRANT UNLOCK (NE on Day 3-10)
-        if "NE" not in unlocked and money >= 1150 and 3 <= day <= 10:
+        # 2. QUADRANT EXPANSION (NE on Day 3-10)
+        if "NE" not in unlocked and money >= 1200 and 3 <= day <= 10:
             market_actions.append(["BUY_LAND"])
             money -= 1000
 
@@ -55,13 +55,13 @@ class StrategyEngine:
         usable_coords = [(x, y) for y in range(len(tiles)) for x in range(len(tiles[y])) if tiles[y][x] != "LOCKED"]
         num_quads = len(unlocked)
 
-        # 4. HIRE OPTIMAL WORKFORCE (4 hands NW, 7 hands NE)
+        # 4. HIRE DEDICATED WORKFORCE
         if day <= 26:
-            target_hires = 4 if num_quads == 1 else 7
+            target_hires = 5 if num_quads == 1 else 8
         elif day == 27:
             target_hires = 4
         elif day == 28:
-            target_hires = 1
+            target_hires = 2
         else:
             target_hires = 0
 
@@ -72,24 +72,47 @@ class StrategyEngine:
                 market_actions.append(["HIRE"])
                 money -= hire_cost
 
-        # 5. DIVERSIFIED HIGH-ROI SEEDS (Heavy Melon Sprints: 12-16 Melons + Rapid Carrots)
+        # 5. STRATEGIC ONGOING + FAST CROP PROCUREMENT
         carrot_seeds = seeds.get("CARROT", 0)
+        tomato_seeds = seeds.get("TOMATO", 0)
+        strawberry_seeds = seeds.get("STRAWBERRY", 0)
         melon_seeds = seeds.get("MELON", 0)
 
+        planted_tomatoes = sum(1 for (x, y) in usable_coords if isinstance(tiles[y][x], dict) and tiles[y][x].get("crop") == "TOMATO")
+        planted_strawberries = sum(1 for (x, y) in usable_coords if isinstance(tiles[y][x], dict) and tiles[y][x].get("crop") == "STRAWBERRY")
         planted_melons = sum(1 for (x, y) in usable_coords if isinstance(tiles[y][x], dict) and tiles[y][x].get("crop") == "MELON")
         empty_spots = sum(1 for (x, y) in usable_coords if tiles[y][x] is None)
+
         can_plant_now = (hour <= 18 and day <= 26)
 
         if can_plant_now:
-            target_m = 12 if day <= 6 else (16 if 12 <= day <= 16 else 0)
-            if target_m > 0 and (planted_melons + melon_seeds) < target_m and money >= 240 and empty_spots > 4:
+            if day <= 4 and (planted_tomatoes + tomato_seeds) < 8 and money >= 80 and empty_spots > 2:
+                buy_t = min(8 - planted_tomatoes - tomato_seeds, empty_spots, int(money // 40))
+                if buy_t > 0:
+                    market_actions.append(["BUY_SEED", "TOMATO", buy_t])
+                    money -= buy_t * 40
+                    tomato_seeds += buy_t
+                    empty_spots -= buy_t
+
+            if day <= 4 and (planted_strawberries + strawberry_seeds) < 6 and money >= 120 and empty_spots > 2:
+                buy_s = min(6 - planted_strawberries - strawberry_seeds, empty_spots, int(money // 60))
+                if buy_s > 0:
+                    market_actions.append(["BUY_SEED", "STRAWBERRY", buy_s])
+                    money -= buy_s * 60
+                    strawberry_seeds += buy_s
+                    empty_spots -= buy_s
+
+            target_m = 6 if day <= 6 else (10 if 12 <= day <= 16 else 0)
+            if target_m > 0 and (planted_melons + melon_seeds) < target_m and money >= 240 and empty_spots > 3:
                 buy_m = min(target_m - planted_melons - melon_seeds, empty_spots, int(money // 80))
                 if buy_m > 0:
                     market_actions.append(["BUY_SEED", "MELON", buy_m])
                     money -= buy_m * 80
                     melon_seeds += buy_m
+                    empty_spots -= buy_m
 
-            needed_c = max(0, empty_spots - carrot_seeds - melon_seeds)
+            total_seeds_held = carrot_seeds + tomato_seeds + strawberry_seeds + melon_seeds
+            needed_c = max(0, empty_spots - total_seeds_held)
             if needed_c > 0 and money >= 20:
                 buy_c = min(needed_c, int(money // 20))
                 if buy_c > 0:
@@ -107,6 +130,8 @@ class StrategyEngine:
         tiles = farm.get("tiles", [])
         seeds = priv.get("seeds", {})
         carrot_seeds = seeds.get("CARROT", 0)
+        tomato_seeds = seeds.get("TOMATO", 0)
+        strawberry_seeds = seeds.get("STRAWBERRY", 0)
         melon_seeds = seeds.get("MELON", 0)
 
         farmer_pos = tuple(farm.get("farmer", [4, 4]))
@@ -138,13 +163,17 @@ class StrategyEngine:
             if isinstance(t, dict):
                 kind = t.get("kind")
                 if kind == "PLANT":
+                    crop = t.get("crop", "CARROT")
                     age = day - t.get("planted_day", 0)
                     yield_u = t.get("yield_units", 0)
                     watered = t.get("watered_today", False)
-                    crop = t.get("crop", "CARROT")
-                    max_d = 12 if crop == "MELON" else 3
 
-                    is_ready = (age >= max_d or yield_u >= 3 or day >= 29) and yield_u > 0
+                    if crop in ["TOMATO", "STRAWBERRY"]:
+                        is_ready = (yield_u >= 1)
+                    elif crop == "MELON":
+                        is_ready = (age >= 10 or yield_u >= 3 or day >= 29) and yield_u > 0
+                    else:
+                        is_ready = (age >= 3 or yield_u >= 3 or day >= 29) and yield_u > 0
 
                     if not watered:
                         water_jobs.append((x, y))
@@ -152,7 +181,7 @@ class StrategyEngine:
                         harvest_jobs.append((x, y))
                 elif kind == "WEED":
                     dig_jobs.append((x, y))
-            elif t is None and can_plant_now and (carrot_seeds > 0 or melon_seeds > 0):
+            elif t is None and can_plant_now and (carrot_seeds > 0 or tomato_seeds > 0 or strawberry_seeds > 0 or melon_seeds > 0):
                 plant_jobs.append((x, y))
 
         worker_actions = []
@@ -172,15 +201,26 @@ class StrategyEngine:
                     age = day - curr_t.get("planted_day", 0)
                     yield_u = curr_t.get("yield_units", 0)
                     watered = curr_t.get("watered_today", False)
-                    max_d = 12 if crop == "MELON" else 3
-                    is_ready = (age >= max_d or yield_u >= 3 or day >= 29) and yield_u > 0
+
+                    if crop in ["TOMATO", "STRAWBERRY"]:
+                        is_ready = (yield_u >= 1)
+                    elif crop == "MELON":
+                        is_ready = (age >= 10 or yield_u >= 3 or day >= 29) and yield_u > 0
+                    else:
+                        is_ready = (age >= 3 or yield_u >= 3 or day >= 29) and yield_u > 0
 
                     if not watered:
                         act = ["WATER"]
                     elif is_ready:
                         act = ["HARVEST"]
             elif curr_t is None and curr_t != "LOCKED" and can_plant_now:
-                if melon_seeds > 0:
+                if tomato_seeds > 0:
+                    act = ["PLANT", "TOMATO"]
+                    tomato_seeds -= 1
+                elif strawberry_seeds > 0:
+                    act = ["PLANT", "STRAWBERRY"]
+                    strawberry_seeds -= 1
+                elif melon_seeds > 0:
                     act = ["PLANT", "MELON"]
                     melon_seeds -= 1
                 elif carrot_seeds > 0:
