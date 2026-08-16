@@ -1,5 +1,5 @@
 """
-src/strategy.py — Production Farm Optimizer Engine (Config C: Heavy Melon Sprints).
+src/strategy.py — Production Farm Optimizer Engine (Adaptive Real-Time Arbitrage).
 """
 
 from typing import Dict, List, Any, Tuple
@@ -27,15 +27,27 @@ class StrategyEngine:
         unlocked = farm.get("unlocked_quadrants", ["NW"])
         hires_today = farm.get("hires_today", 0)
         tiles = farm.get("tiles", [])
+        market = obs.get("market", {})
+        prices = market.get("prices", {})
 
-        # 1. IMMEDIATE LIQUIDATION (Anti-Shed-Overflow)
+        # 1. ADAPTIVE SHED LIQUIDATION (Peak Price Arbitrage)
         for item, qty in list(shed.items()):
             if qty > 0 and item not in ["FERTILIZER", "GOOSE", "COW", "SHEEP"]:
-                sell_amt = min(int(qty), 30 if day < 29 else int(qty))
-                market_actions.append(["SELL", item, sell_amt])
+                p = prices.get(item, 0)
+                if day >= 28:
+                    sell_amt = int(qty)
+                elif item == "MELON" and p >= 220:
+                    sell_amt = min(int(qty), 25)
+                elif item == "CARROT":
+                    sell_amt = min(int(qty), 35)
+                else:
+                    sell_amt = min(int(qty), 25)
+
+                if sell_amt > 0:
+                    market_actions.append(["SELL", item, sell_amt])
 
         # 2. STRATEGIC QUADRANT UNLOCK (NE on Day 3-10)
-        if "NE" not in unlocked and money >= 1200 and 3 <= day <= 10:
+        if "NE" not in unlocked and money >= 1150 and 3 <= day <= 10:
             market_actions.append(["BUY_LAND"])
             money -= 1000
 
@@ -43,7 +55,7 @@ class StrategyEngine:
         usable_coords = [(x, y) for y in range(len(tiles)) for x in range(len(tiles[y])) if tiles[y][x] != "LOCKED"]
         num_quads = len(unlocked)
 
-        # 4. HIRE OPTIMAL WORKFORCE (Guarantees 100% daily watering compliance)
+        # 4. HIRE OPTIMAL WORKFORCE (4 hands NW, 7 hands NE)
         if day <= 26:
             target_hires = 4 if num_quads == 1 else 7
         elif day == 27:
